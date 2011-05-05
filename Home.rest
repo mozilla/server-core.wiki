@@ -1,0 +1,8 @@
+This is a github clone of the Mozilla Services team's "server-core" repository.  The canonical repository for this software is at https://hg.mozilla.org/services/server-core.  This github clone was created because "server-core" has recently been added as a dependency of the "Share" project, for which github was already in use.  Having a mercurial repository embedded within a git repository proved to be a little bit too much context switching for at least one developer on the project, so this clone was created to allow development installations of the share-server software to fetch all of the required pieces from github.
+
+Since the mercurial repository remains the canonical version (i.e. the location from which deployments will pull), it is up to the developers to make sure that work that happens in the github repo is pushed back to hg.mozilla.org correctly.  This document provides an overview of one way to accomplish this, using the hg-git extension for mercurial to have a single checkout able to push and pull from both locations.  Note that this is NOT the place for comprehensive documentation of the server-core project.  If that's what you're looking for, you want to visit the official Mozilla Services team `documentation <http://docs.services.mozilla.com/server-devguide/index.html>`_.
+
+This document will assume that you have cloned the `server-share repository <https://github.com/mozilla/server-share>`_ and have run ``make dev`` inside the checkout to fetch the github version of all of the dependencies.  The concepts are very general, however, so they can be easily adjusted and applied to any situation where you need to push changes back and forth between git and mercurial repositories.
+
+Set up hg-git
+-------------
