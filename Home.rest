@@ -9,3 +9,11 @@ This document will assume that you have cloned the `server-share repository <htt
 
 Set up hg-git
 -------------
+
+The first thing you need to do is make sure that the `hg-git <http://hg-git.github.com/>`_ extension for mercurial is correctly set up.  Use easy_install, pip, or the python-package-installation-utility-of-your-choice to install the ``hg-git`` package.  If you have multiple python environments on your system, make sure that you've installed hg-git into the same python that is used when you run hg itself, or else it won't be available to mercurial.  Once hg-git (and the ``dulwich`` dependency) is installed, you should edit your ``~/.hgrc`` file to contain the following:
+
+"""
+[extensions]
+hggit =
+bookmarks =
+"""
