@@ -16,3 +16,28 @@ The first thing you need to do is make sure that the `hg-git <http://hg-git.gith
   hggit =
   bookmarks =
 
+At this point hg-git should be available to your mercurial install, and you're ready to start using it.
+
+Clone and configure your "bridge" repo
+--------------------------------------
+
+The idea behind the workflow described here is that most of the day to day work will take place using a git clone of the github repository.  Periodically, when features are ready to be put into production somewhere, the developer will hand merge the work that has been done in github with any concurrent changes that have been made on the mercurial side.  For this you will have a separate clone of the server-core repo.  This will be a mercurial clone that is configured to be able to easily push changes back and forth between both github and hg.mozilla.org.
+
+In a server-share dev build, the github checkout of server-core will be in the ``server-share/deps/server-core`` directory.  Right next to this checkout, in the ``deps`` folder, run the following::
+
+  $ hg clone ssh://<USERNAME>@hg.mozilla.org/services/server-core server-core.hg
+
+This will give you a writable mercurial checkout of server-core.  Note that this assumes you have commit access to hg.mozilla.org... if you don't, you'll need to jump through a few hoops to `gain access <http://www.mozilla.org/hacking/committer/>`_.
+
+When the mercurial clone completes, you will then need to add a path to the github repo.  The repo's ``.hg/hgrc`` file should initially look like this::
+
+  [paths]
+  default = ssh://<USERNAME>@hg.mozilla.org/services/server-core
+
+You'll want to edit this file to add an additional path.  When finished, it should look like this:
+
+  [paths]
+  default = ssh://<USERNAME>@hg.mozilla.org/services/server-core
+  git = git+ssh://git@github.com/mozilla/server-core.git
+
+Now you're all wired up, you should be able to start running regular hg commands against the ``git`` path, just as you would any regular mercurial repository.  Try it out by performing a pull to grab any recent commits that have been made on the github side, using ``hg pull git``.  The first time you interact with the github repo, there will be a little bit of extra start-up time as the system performs the initial git-to-hg conversion, but subsequent runs should run a bit more quickly.
