@@ -34,7 +34,7 @@ When the mercurial clone completes, you will then need to add a path to the gith
   [paths]
   default = ssh://<USERNAME>@hg.mozilla.org/services/server-core
 
-You'll want to edit this file to add an additional path.  When finished, it should look like this:
+You'll want to edit this file to add an additional path.  When finished, it should look like this::
 
   [paths]
   default = ssh://<USERNAME>@hg.mozilla.org/services/server-core
