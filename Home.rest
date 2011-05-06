@@ -16,6 +16,11 @@ The first thing you need to do is make sure that the `hg-git <http://hg-git.gith
   hggit =
   bookmarks =
 
+Also, elsewhere in your ``.hgrc`` file, add the following additional config::
+
+  [bookmarks]
+  track.current = True
+
 At this point hg-git should be available to your mercurial install, and you're ready to start using it.
 
 Clone and configure your "bridge" repo
@@ -41,3 +46,12 @@ You'll want to edit this file to add an additional path.  When finished, it shou
   git = git+ssh://git@github.com/mozilla/server-core.git
 
 Now you're all wired up, you should be able to start running regular hg commands against the ``git`` path, just as you would any regular mercurial repository.  Try it out by performing a pull to grab any recent commits that have been made on the github side, using ``hg pull git``.  The first time you interact with the github repo, there will be a little bit of extra start-up time as the system performs the initial git-to-hg conversion, but subsequent runs should run a bit more quickly.
+
+Handling cross-repo pushes
+--------------------------
+
+There's nothing magical about actually performing the merges and pushes across repositories.  Mercurial will treat the ``git`` path as "just another repo", so if you're familiar with pulling, merging, and pushing to and from multiple mercurial repositories then you already know how to proceed.  There are a couple of details to keep in mind, however.
+
+Probably the most important detail has to do with the way that hg-git deals with git branches.  What is called a "branch" on the git side maps directly to the concept of a "bookmark" in mercurial.  If you've done an ``hg pull git`` in your server-core.hg checkout, you should be able to see all of the git branches by running ``hg bookmarks``.
+
+When interacting with the git repo, hg will always fetch all of the branches that are defined in the remote repository, since this is git's default behavior.  On the mercurial side, however, you'll have to push and pull them explicitly using the ``-B`` option. 
